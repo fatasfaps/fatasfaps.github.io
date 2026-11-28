@@ -448,16 +448,11 @@ ninja.data = [{
           description: "A precious takeaway from a conversation I had with my Dad.",
           section: "Scribbles",handler: () => {
               window.location.href = "/scribbles/2025-11-23-Intention-and-Intentionality/";
-            },},{id: "scribbles-ponderation-on-language",
-          title: 'Ponderation on Language',
-          description: "(A justification on why I love poetry)",
+            },},{id: "scribbles-young",
+          title: 'Young',
+          description: "(basically, a rewrite scribble from my hand-written journal)",
           section: "Scribbles",handler: () => {
-              window.location.href = "/scribbles/2025-12-11-Ponderation-on-Language/";
-            },},{id: "scribbles-about-yearning",
-          title: 'About Yearning',
-          description: "A very personal diary of someone who thinks and feels a lil too deeply.",
-          section: "Scribbles",handler: () => {
-              window.location.href = "/scribbles/2026-01-19-About-Yearning/";
+              window.location.href = "/scribbles/2026-11-28-Young/";
             },},{
         id: 'social-email',
         title: 'email',
