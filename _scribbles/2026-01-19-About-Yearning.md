@@ -1,6 +1,6 @@
 ---
 layout: none
-title: "Young"
+title: ""Young""
 description: (basically, a rewrite scribble from my hand-written journal)
 date: 2026-11-28
 ---
