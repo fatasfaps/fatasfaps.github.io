@@ -3,7 +3,7 @@ layout: movie
 title: Monster
 director: Hirokazu Koreeda
 genre: Drama
-duration: 126
+duration: 127 mins
 cover: assets/img/movie_poster/Monster.png
 released: 2023
 ---
