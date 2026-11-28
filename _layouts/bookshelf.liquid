@@ -3,19 +3,101 @@
 <head>
   {% include head.liquid %}
   <style>
-    .book-item { display: flex; gap: 25px; margin-bottom: 40px; align-items: flex-start; }
-    .book-cover img { width: 150px; border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.2s; }
-    .book-cover img:hover { transform: scale(1.02); }
-    .book-info { flex: 1; }
-    
-    .book-title { font-size: 1.6rem; font-weight: bold; margin-bottom: 5px; color: var(--global-text-color); }
-    .book-meta { font-size: 0.95rem; opacity: 0.7; margin-bottom: 15px; }
-    .book-details { font-size: 1rem; line-height: 1.5; margin-bottom: 8px; }
-    .book-details strong { color: var(--global-theme-color); font-weight: 600; }
-    
-    .show-more { font-size: 0.9rem; text-decoration: underline !important; color: var(--global-theme-color) !important; font-weight: 500; }
+    .book-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      margin-bottom: 0;
+    }
 
-    .post-description { font-size: 0.95rem; opacity: 0.6; font-weight: normal; }
+    .book-cover {
+      width: 100%;
+    }
+
+    .book-cover img {
+      width: 100%;
+      max-width: 220px;
+      border-radius: 4px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .book-cover img:hover {
+      transform: scale(1.02);
+    }
+
+    .book-info {
+      flex: 1;
+      width: 100%;
+    }
+
+    .book-title {
+      font-size: 1.6rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: var(--global-text-color);
+    }
+
+    .book-meta {
+      font-size: 0.95rem;
+      opacity: 0.7;
+      margin-bottom: 15px;
+    }
+
+    .book-details {
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .book-details strong {
+      color: var(--global-theme-color);
+      font-weight: 600;
+    }
+
+    .show-more {
+      font-size: 0.9rem;
+      text-decoration: underline !important;
+      color: var(--global-theme-color) !important;
+      font-weight: 500;
+    }
+
+    .post-description {
+      font-size: 0.95rem;
+      opacity: 0.6;
+      font-weight: normal;
+    }
+
+    /* Three-column grid */
+    .books-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 35px 25px;
+    }
+
+    /* Tablet and mobile */
+    @media (max-width: 768px) {
+      .books-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 20px;
+      }
+
+      .book-title {
+        font-size: 1.3rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .books-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 15px;
+      }
+
+      .book-title {
+        font-size: 1.15rem;
+      }
+    }
   </style>
 </head>
 
@@ -23,17 +105,17 @@
   {% include header.liquid %}
 
   <div class="container mt-5" role="main">
-    
+
     {% if page.title %}
       <header class="post-header mb-5">
         <h1 class="post-title font-weight-bold">{{ page.title }}</h1>
-      
+
         {% if page.subtitle %}
           <p class="page-subtitle font-weight-bold" style="color: var(--global-theme-color) !important;">
             {{ page.subtitle }}
           </p>
         {% endif %}
-      
+
         {% if page.description %}
           <p class="post-description">
             {{ page.description | markdownify }}
@@ -50,25 +132,31 @@
     <div class="books-list">
       {% assign collection_name = page.collection %}
       {% assign items = site[collection_name] | sort: 'date' | reverse %}
-      
+
       {% for item in items %}
         <div class="book-item">
           <div class="book-cover">
             <a href="{{ item.url | relative_url }}">
               {% if item.cover %}
-                <img src="{{ item.cover | relative_url }}" alt="{{ item.title }}">
+                <img src="{{ item.cover | relative_url }}" alt="{{ item.title }}" loading="lazy">
               {% elsif item.isbn %}
-                <img src="https://covers.openlibrary.org/b/isbn/{{ item.isbn }}-L.jpg?default=false" alt="{{ item.title }}">
+                <img src="https://covers.openlibrary.org/b/isbn/{{ item.isbn }}-L.jpg?default=false" alt="{{ item.title }}" loading="lazy">
               {% endif %}
             </a>
           </div>
 
           <div class="book-info">
             <div class="book-title">{{ item.title }}</div>
+
             <div class="book-meta">
-              {% if collection_name == 'books' %}by {{ item.author }}{% else %}dir. {{ item.director }}{% endif %} &middot; {{ item.released }}
+              {% if collection_name == 'books' %}
+                by {{ item.author }}
+              {% else %}
+                dir. {{ item.director }}
+              {% endif %}
+              &middot; {{ item.released }}
             </div>
-            
+
             {% if item.obsession %}
               <div class="book-details">
                 <strong>Why I'm obsessed:</strong> {{ item.obsession }}
