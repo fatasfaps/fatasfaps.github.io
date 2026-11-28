@@ -1,9 +1,11 @@
 ---
-layout: book-review
+layout: movie
 title: Monster
-Director: Hirokazu Koreeda
+director: Hirokazu Koreeda
+genre: Drama
+duration: 126
 cover: assets/img/movie_poster/Monster.png
 released: 2023
---
+---
 
-(bentar nanti ditulis :))
+(Bentar YH HAHAHA)
