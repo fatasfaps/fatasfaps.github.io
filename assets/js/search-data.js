@@ -417,6 +417,11 @@ ninja.data = [{
           description: "Trying to grasp a better understanding of Sepsis as a non-medical student, out of my undergrad thesis necessity.",
           section: "Logs",handler: () => {
               window.location.href = "/logs/Sepsis-for-dummies/";
+            },},{id: "movies-barbie",
+          title: 'Barbie',
+          description: "",
+          section: "Movies",handler: () => {
+              window.location.href = "/movies/Barbie/";
             },},{id: "movies-monster",
           title: 'Monster',
           description: "",
