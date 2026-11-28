@@ -455,7 +455,7 @@ ninja.data = [{
               window.location.href = "/scribbles/2025-11-23-Intention-and-Intentionality/";
             },},{id: "scribbles-young",
           title: 'Young',
-          description: "(basically, a rewrite scribble from my hand-written journal)",
+          description: "Reflecting on how i perceive youth, and being &quot;young&quot;",
           section: "Scribbles",handler: () => {
               window.location.href = "/scribbles/2026-11-28-Young/";
             },},{
