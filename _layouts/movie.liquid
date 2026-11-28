@@ -1,0 +1,144 @@
+
+---
+layout: default
+---
+
+{% if page._styles %}
+<style>
+  {{ page._styles }}
+</style>
+{% endif %}
+
+<div class="post movie-review">
+
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <hr>
+  </header>
+
+  <article>
+
+    <div class="movie-details">
+
+      {% if page.cover %}
+      <div class="movie-poster">
+        <img
+          src="{{ page.cover | prepend: site.baseurl }}"
+          alt="Poster of {{ page.title }}"
+        >
+      </div>
+      {% endif %}
+
+      <div class="movie-info">
+
+        {% if page.director %}
+        <div class="movie-info-item">
+          <span class="movie-info-label">Director</span>
+          <span>{{ page.director }}</span>
+        </div>
+        {% endif %}
+
+        {% if page.genre %}
+        <div class="movie-info-item">
+          <span class="movie-info-label">Genre</span>
+          <span>{{ page.genre }}</span>
+        </div>
+        {% endif %}
+
+        {% if page.duration %}
+        <div class="movie-info-item">
+          <span class="movie-info-label">Duration</span>
+          <span>{{ page.duration }} minutes</span>
+        </div>
+        {% endif %}
+
+        {% if page.released %}
+        <div class="movie-info-item">
+          <span class="movie-info-label">Released</span>
+          <span>{{ page.released }}</span>
+        </div>
+        {% endif %}
+
+      </div>
+
+    </div>
+
+    <div class="movie-review-content">
+      {{ content }}
+    </div>
+
+  </article>
+
+  {% if site.giscus and page.giscus_comments %}
+    {% include giscus.liquid %}
+  {% endif %}
+
+</div>
+
+<style>
+.movie-details {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  margin: 25px 0 35px;
+}
+
+.movie-poster {
+  flex: 0 0 220px;
+  width: 220px;
+  margin: 0;
+}
+
+.movie-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+.movie-info {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding-top: 5px;
+}
+
+.movie-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.95rem;
+}
+
+.movie-info-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--global-text-color-light);
+  font-weight: 600;
+}
+
+.movie-review-content {
+  clear: both;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .movie-details {
+    gap: 18px;
+  }
+
+  .movie-poster {
+    flex: 0 0 42%;
+    width: 42%;
+  }
+
+  .movie-info {
+    gap: 13px;
+  }
+
+  .movie-info-item {
+    font-size: 0.85rem;
+  }
+}
+</style>
