@@ -8,4 +8,4 @@ cover: assets/img/movie_poster/Barbie.png
 released: 2023
 ---
 
-(aku nonton 4x di bioskop)
+(aku nonton 4x di bioskop :D)
