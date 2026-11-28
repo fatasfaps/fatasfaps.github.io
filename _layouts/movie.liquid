@@ -1,13 +1,6 @@
-
 ---
 layout: default
 ---
-
-{% if page._styles %}
-<style>
-  {{ page._styles }}
-</style>
-{% endif %}
 
 <div class="post movie-review">
 
@@ -21,42 +14,28 @@ layout: default
     <div class="movie-details">
 
       {% if page.cover %}
-      <div class="movie-poster">
-        <img
-          src="{{ page.cover | prepend: site.baseurl }}"
-          alt="Poster of {{ page.title }}"
-        >
-      </div>
+      <figure class="movie-poster">
+        <img src="{{ page.cover | relative_url }}"
+             alt="Poster of {{ page.title }}">
+      </figure>
       {% endif %}
 
       <div class="movie-info">
 
         {% if page.director %}
-        <div class="movie-info-item">
-          <span class="movie-info-label">Director</span>
-          <span>{{ page.director }}</span>
-        </div>
+        <p><strong>Director:</strong> {{ page.director }}</p>
         {% endif %}
 
         {% if page.genre %}
-        <div class="movie-info-item">
-          <span class="movie-info-label">Genre</span>
-          <span>{{ page.genre }}</span>
-        </div>
+        <p><strong>Genre:</strong> {{ page.genre }}</p>
         {% endif %}
 
         {% if page.duration %}
-        <div class="movie-info-item">
-          <span class="movie-info-label">Duration</span>
-          <span>{{ page.duration }} minutes</span>
-        </div>
+        <p><strong>Duration:</strong> {{ page.duration }} minutes</p>
         {% endif %}
 
         {% if page.released %}
-        <div class="movie-info-item">
-          <span class="movie-info-label">Released</span>
-          <span>{{ page.released }}</span>
-        </div>
+        <p><strong>Released:</strong> {{ page.released }}</p>
         {% endif %}
 
       </div>
@@ -76,69 +55,45 @@ layout: default
 </div>
 
 <style>
-.movie-details {
-  display: flex;
-  align-items: flex-start;
-  gap: 30px;
-  margin: 25px 0 35px;
-}
-
-.movie-poster {
-  flex: 0 0 220px;
-  width: 220px;
-  margin: 0;
-}
-
-.movie-poster img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 3px;
-}
-
-.movie-info {
-  display: flex;
-  flex-direction: column;
-  gap: 17px;
-  padding-top: 5px;
-}
-
-.movie-info-item {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 0.95rem;
-}
-
-.movie-info-label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--global-text-color-light);
-  font-weight: 600;
-}
-
-.movie-review-content {
-  clear: both;
-  line-height: 1.8;
-}
-
-@media (max-width: 600px) {
   .movie-details {
-    gap: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    margin: 20px 0 30px;
   }
 
   .movie-poster {
-    flex: 0 0 42%;
-    width: 42%;
+    flex: 0 0 220px;
+    width: 220px;
+    margin: 0;
+  }
+
+  .movie-poster img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .movie-info {
-    gap: 13px;
+    flex: 1;
   }
 
-  .movie-info-item {
-    font-size: 0.85rem;
+  .movie-info p {
+    margin-bottom: 12px;
   }
-}
+
+  .movie-review-content {
+    clear: both;
+  }
+
+  @media screen and (max-width: 600px) {
+    .movie-poster {
+      flex: 0 0 40%;
+      width: 40%;
+    }
+
+    .movie-details {
+      gap: 18px;
+    }
+  }
 </style>
